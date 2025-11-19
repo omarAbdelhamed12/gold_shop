@@ -40,6 +40,33 @@ public class ProductServiceImpl implements ProductService {
         return ProductMapper.PRODUCT_MAPPER.toProductDto(saved);
     }
 
+    @Override
+    public ProductDto updateProduct(ProductDto productDto) {
+        if (Objects.isNull(productDto.getId())) {
+            throw new CustomSystemException("product id must not be null when update product");
+        }
+        Product existingProduct = productRepo.findById(productDto.getId())
+                .orElseThrow(() -> new CustomSystemException("product not found"));
 
- 
+        existingProduct.setName(productDto.getName());
+        existingProduct.setBasePrice(productDto.getBasePrice());
+        existingProduct.setFinalPrice(productDto.getFinalPrice());
+        existingProduct.setKarat(productDto.getKarat());
+        existingProduct.setWeight(productDto.getWeight());
+
+        productRepo.save(existingProduct);
+        return ProductMapper.PRODUCT_MAPPER.toProductDto(existingProduct);
+    }
+
+    @Override
+    public boolean deleteProductById(Long id) {
+        Optional<Product> product = productRepo.findById(id);
+        if (product.isEmpty()) {
+            return false;
+        }
+        productRepo.deleteById(Math.toIntExact(id));
+        return true;
+    }
+
+
 }

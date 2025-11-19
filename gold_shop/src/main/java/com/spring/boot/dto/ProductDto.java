@@ -32,6 +32,6 @@ public class ProductDto {
     private Double finalPrice;
     private String barcode;
 
-    private List<SaleItemDto> saleItems;
-    private List<PurchaseItemDto> purchaseItems;
+   // private List<SaleItemDto> saleItems;
+   // private List<PurchaseItemDto> purchaseItems;
 }

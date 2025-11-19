@@ -5,10 +5,7 @@ import com.spring.boot.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 
@@ -23,5 +20,15 @@ public class ProductController {
     public ResponseEntity<ProductDto> addProduct(@RequestBody @Valid ProductDto productDto) {
         return ResponseEntity.created(URI.create("/product/addProduct")).body(productService.addProduct(productDto));
 
+    }
+    @PutMapping("/update")
+    public ResponseEntity<ProductDto> updateProduct(@RequestBody @Valid ProductDto productDto) {
+        return ResponseEntity.ok(productService.updateProduct(productDto));
+    }
+    @DeleteMapping("/deleteProduct")
+    public ResponseEntity<ProductDto> deleteProduct(@RequestParam("id") @Valid Long id) {
+        return productService.deleteProductById(id)?
+                ResponseEntity.noContent().build():
+                ResponseEntity.notFound().build();
     }
 }

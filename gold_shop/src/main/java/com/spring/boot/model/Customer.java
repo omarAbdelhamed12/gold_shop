@@ -20,6 +20,8 @@ public class Customer {
     @Column(nullable = false)
     private String address;
 
+    private Double debt = 0.0; // الدين على الزبون
+
     @OneToMany(mappedBy = "customer")
     private List<Sale> sales;
 

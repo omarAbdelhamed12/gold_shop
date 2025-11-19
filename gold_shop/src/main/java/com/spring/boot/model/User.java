@@ -26,6 +26,7 @@ public class User {
     private List<Sale> sales;
     @OneToMany(mappedBy = "user")
     private List<Purchase> purchases;
-
+    @OneToMany(mappedBy = "user")
+    private List<CashTransaction> cashTransactions;
 
 }
