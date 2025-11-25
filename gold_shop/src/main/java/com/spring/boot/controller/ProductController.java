@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/product")
@@ -31,4 +32,14 @@ public class ProductController {
                 ResponseEntity.noContent().build():
                 ResponseEntity.notFound().build();
     }
+
+    @GetMapping("/searchProductByName")
+    public ResponseEntity<List<ProductDto>> searchProduct(@RequestParam("searchValue") @Valid String searchValue) {
+        return ResponseEntity.ok(productService.searchProductDtoByName(searchValue));
+    }
+    @GetMapping("/searchProductByBarcode")
+    public ResponseEntity< ProductDto> searchProductByBarcode(@RequestParam("barcode") @Valid String barcode) {
+        return ResponseEntity.ok(productService.searchProductDtoByBarcode(barcode));
+    }
+
 }

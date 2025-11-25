@@ -9,6 +9,7 @@ import com.spring.boot.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -23,10 +24,7 @@ public class ProductServiceImpl implements ProductService {
             throw new CustomSystemException("product id must be null when add product");
         }
 
-        Optional<Product> product = productRepo.findByName(productDto.getName());
-        if (product.isPresent()) {
-            throw new CustomSystemException("product name already exist");
-        }
+
 
         // الحفظ الأول علشان يتولد id
         Product saved = productRepo.save(ProductMapper.PRODUCT_MAPPER.toProduct(productDto));
@@ -66,6 +64,32 @@ public class ProductServiceImpl implements ProductService {
         }
         productRepo.deleteById(Math.toIntExact(id));
         return true;
+    }
+
+    @Override
+    public List<ProductDto> searchProductDtoByName(String searchValue ) {
+        if(Objects.isNull(searchValue) || searchValue.isEmpty()) {
+            throw new CustomSystemException("searchValue must not be null or empty");
+        }
+        List<Product> product = productRepo.
+                findByNameContainingIgnoreCase(searchValue);
+        if(product.isEmpty()) {
+            throw new CustomSystemException("product not found");
+        }
+
+        return ProductMapper.PRODUCT_MAPPER.toProductDtoList(product);
+    }
+
+    @Override
+    public ProductDto searchProductDtoByBarcode(String barcode) {
+        if(Objects.isNull(barcode) || barcode.isEmpty()) {
+            throw new CustomSystemException("barcode must not be null or empty");
+        }
+        Optional<Product> product = productRepo.findByBarcode(barcode);
+        if(product.isEmpty()) {
+            throw new CustomSystemException("product not found");
+        }
+        return ProductMapper.PRODUCT_MAPPER.toProductDto(product.get());
     }
 
 
